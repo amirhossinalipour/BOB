@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111111"><title>مشاور هوشمند | مسیر مطالعه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/ai-planner.css">
+  <script src="./assets/js/ai-config.js"></script>
+  <script defer src="./assets/js/ai-page.js"></script>
+</head>
+<body>
+  <main class="ai-app">
+    <header class="topbar">
+      <a class="back" href="./index.html" aria-label="بازگشت به مسیر مطالعه">‹</a>
+      <div class="brand"><div class="logo">✦</div><div><h1>مشاور هوشمند</h1><p>برنامه‌ریز تحصیلی مسیر مطالعه · GPT-6</p></div></div>
+      <button id="clear-chat" class="ghost">گفت‌وگوی تازه</button>
+    </header>
+    <section class="intro"><div><span class="eyebrow">AI STUDY PLANNER</span><h2>برنامه‌ات را هوشمندانه طراحی کنیم.</h2><p>اطلاعات تحصیلی‌ات را ثبت کن، سپس با مشاور گفت‌وگو کن تا برنامه‌ای واقع‌بینانه و قابل اصلاح پیشنهاد دهد.</p></div><div class="notice">منابع وب در پاسخ‌ها پیوند داده می‌شوند. جزئیات تأییدنشدهٔ کتاب‌ها و آزمون‌ها حدس زده نمی‌شوند.</div></section>
+    <details class="profile" open>
+      <summary><span>تنظیمات و شناخت دانش‌آموز</span><small>پروفایل روی همین دستگاه ذخیره می‌شود</small></summary>
+      <div class="profile-body">
+        <section class="block"><h3>۱. سهم زمانت را مشخص کن</h3><p class="hint">سه سهم با هم ۱۰۰ درصد می‌شوند.</p>
+          <div class="range-row"><label for="goal-school">مدرسه</label><b id="v-school">۲۰٪</b><input id="goal-school" data-goal="school" type="range" min="0" max="100" value="20"></div>
+          <div class="range-row"><label for="goal-finals">امتحانات نهایی</label><b id="v-finals">۳۰٪</b><input id="goal-finals" data-goal="finals" type="range" min="0" max="100" value="30"></div>
+          <div class="range-row"><label for="goal-entrance">کنکور</label><b id="v-entrance">۵۰٪</b><input id="goal-entrance" data-goal="entrance" type="range" min="0" max="100" value="50"></div>
+          <div class="sum-line">جمع سهم‌ها: <strong id="goal-sum">۱۰۰٪</strong></div>
+        </section>
+        <section class="block"><h3>۲. زمان و برنامهٔ مدرسه</h3>
+          <div class="form-grid">
+            <label>رشته<select id="track"><option>ریاضی فیزیک</option><option>علوم تجربی</option><option>علوم انسانی</option></select></label>
+            <label>پایه<select id="grade"><option>دهم</option><option>یازدهم</option><option selected>دوازدهم</option><option>فارغ‌التحصیل</option></select></label>
+            <label>میانگین مطالعه روزانه (ساعت)<input id="average-hours" type="number" min="0" max="18" step="0.5" value="۵"></label>
+            <label>ساعت خواب<input id="sleep-time" type="time" value="23:00"></label>
+            <label>ساعت بیداری<input id="wake-time" type="time" value="06:30"></label>
+            <label>شروع مطالعه<input id="study-start" type="time" value="07:00"></label>
+            <label class="wide">ساعت مدرسه و کلاس‌های ثابت<input id="school-hours" type="text" placeholder="مثلاً شنبه تا چهارشنبه، ۷:۳۰ تا ۱۴:۰۰"></label>
+          </div>
+          <div class="field-title">روزهایی که مدرسه می‌روی</div><div id="school-days" class="day-pills"></div>
+        </section>
+        <section class="block"><h3>۳. درس‌ها، تسلط و کتاب تست</h3><p class="hint">برای هر درس می‌توانی سطح خودت و منبع مورد استفاده را تعیین کنی. کتاب‌ها و چاپ‌ها تا زمان تکمیل بانک منابع، باید با نام دقیق ثبت شوند.</p><div id="subjects" class="subject-grid"></div></section>
+        <section class="block"><h3>۴. شیوهٔ اجرای برنامه</h3><div class="form-grid">
+          <label>مدت هر پارت (دقیقه)<input id="part-minutes" type="number" min="20" max="180" value="75"></label>
+          <label>نوع برنامه<select id="plan-mode"><option>ساعت‌بندی‌شده</option><option>حجمی</option></select></label>
+          <label class="check wide"><input id="pomodoro" type="checkbox"> برنامه بر اساس پومودورو باشد</label>
+        </div></section>
+        <section class="block"><h3>۵. آزمون آزمایشی (اختیاری)</h3><div class="form-grid">
+          <label>نام آزمون<input id="exam-name" type="text" placeholder="ماز، قلم‌چی، خیلی سبز و ..."></label>
+          <label>تاریخ آزمون شمسی<input id="exam-date" type="text" placeholder="۱۴۰۵/۰۹/۲۲"></label>
+          <label class="wide">بودجه‌بندی آزمون<textarea id="exam-coverage" rows="3" placeholder="نام درس، فصل، مبحث یا شماره صفحات را وارد کن..."></textarea></label>
+          <label class="wide">توضیحات تکمیلی<textarea id="extra" rows="3" placeholder="کلاس‌ها، نقاط ضعف، زمان رفت‌وآمد و اولویت‌های دیگر..."></textarea></label>
+        </div></section>
+      </div>
+      <div class="profile-actions"><button id="save-profile" class="primary">ذخیرهٔ پروفایل</button><span id="profile-status" class="hint">اطلاعات فقط در حافظهٔ همین مرورگر ذخیره می‌شود.</span></div>
+    </details>
+    <section class="chat-card">
+      <div class="chat-title"><div><h2>گفت‌وگو با مشاور</h2><p>از درخواست ساخت برنامه تا اصلاح و تحلیل گزارش‌ها</p></div><span class="status-dot">آمادهٔ گفت‌وگو</span></div>
+      <div id="messages" class="messages"><div class="welcome"><div class="welcome-icon">✦</div><h3>از کجا شروع کنیم؟</h3><p>می‌توانی از من بخواهی برنامهٔ هفتگی یا حجمی بسازم، بودجه‌بندی آزمونت را تحلیل کنم یا برنامهٔ قبلی را اصلاح کنم.</p><button id="suggest-plan" class="suggestion">با اطلاعاتم برنامهٔ هفتگی بساز</button></div></div>
+      <form id="chat-form" class="composer"><textarea id="message" rows="2" maxlength="5000" placeholder="پیامت را برای مشاور بنویس..."></textarea><button id="send" class="primary" type="submit">ارسال <span>➤</span></button></form>
+      <p class="disclaimer">پیشنهادهای ربات جایگزین مقررات رسمی یا راهنمای مشاور مدرسه نیستند. اطلاعات فاقد سند معتبر با برچسب عدم‌قطعیت بیان می‌شوند.</p>
+    </section>
+    <footer>مسیر مطالعه · مشاور هوشمند</footer>
+  </main>
+</body>
+</html>
